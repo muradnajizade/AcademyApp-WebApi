@@ -1,0 +1,12 @@
+namespace Task.DTOs.GroupDTOs
+{
+    public class GroupGetDto
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = "";
+        public DateTime StartDate { get; set; }
+        public string CourseName { get; set; } = "";
+        public string TeacherName { get; set; } = "";
+        public int StudentCount { get; set; }
+    }
+}

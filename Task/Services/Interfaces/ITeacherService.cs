@@ -1,4 +1,4 @@
-﻿using Task.DTOs;
+﻿using Task.DTOs.TeacherDTOs;
 
 namespace Task.Services.Interfaces
 {

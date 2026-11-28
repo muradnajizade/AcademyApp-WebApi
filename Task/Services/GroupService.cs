@@ -1,7 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using AutoMapper;
+using Microsoft.EntityFrameworkCore;
 using Task.Data;
-using Task.DTOs;
-using Task.Mappings;
+using Task.DTOs.GroupDTOs;
 using Task.Models;
 using Task.Services.Interfaces;
 
@@ -10,10 +10,12 @@ namespace Task.Services
     public class GroupService : IGroupService
     {
         private readonly AppDbContext _context;
+        private readonly IMapper _mapper;
 
-        public GroupService(AppDbContext context)
+        public GroupService(AppDbContext context, IMapper mapper)
         {
             _context = context;
+            _mapper = mapper;
         }
 
         public GroupGetDto? Create(GroupCreateDto dto)
@@ -26,7 +28,7 @@ namespace Task.Services
                 return null;
             }
 
-            Group group = GroupMapping.ToEntity(dto);
+            Group group = _mapper.Map<Group>(dto);
 
             _context.Groups.Add(group);
             _context.SaveChanges();
@@ -66,7 +68,7 @@ namespace Task.Services
                 return null;
             }
 
-            return GroupMapping.ToGetDto(group);
+            return _mapper.Map<GroupGetDto>(group);
         }
 
         public List<GroupGetDto> GetAll()
@@ -77,7 +79,7 @@ namespace Task.Services
                 .Include(g => g.Students)
                 .ToList();
 
-            return groups.Select(g => GroupMapping.ToGetDto(g)).ToList();
+            return _mapper.Map<List<GroupGetDto>>(groups);
         }
 
         public List<GroupGetDto> Search(string text)
@@ -89,8 +91,9 @@ namespace Task.Services
                 .Where(g => g.Name.Contains(text))
                 .ToList();
 
-            return groups.Select(g => GroupMapping.ToGetDto(g)).ToList();
+            return _mapper.Map<List<GroupGetDto>>(groups);
         }
+
         public GroupGetDto? Update(int id, GroupUpdateDto dto)
         {
             Group? group = _context.Groups.Find(id);
@@ -107,7 +110,7 @@ namespace Task.Services
                 return null;
             }
 
-            GroupMapping.UpdateEntity(group, dto);
+            _mapper.Map(dto, group);
             _context.SaveChanges();
 
             return GetById(id);

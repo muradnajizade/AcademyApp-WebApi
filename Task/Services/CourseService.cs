@@ -1,7 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using AutoMapper;
+using Microsoft.EntityFrameworkCore;
 using Task.Data;
-using Task.DTOs;
-using Task.Mappings;
+using Task.DTOs.CourseDTOs;
 using Task.Models;
 using Task.Services.Interfaces;
 
@@ -10,20 +10,22 @@ namespace Task.Services
     public class CourseService : ICourseService
     {
         private readonly AppDbContext _context;
+        private readonly IMapper _mapper;
 
-        public CourseService(AppDbContext context)
+        public CourseService(AppDbContext context, IMapper mapper)
         {
             _context = context;
+            _mapper = mapper;
         }
 
         public CourseGetDto Create(CourseCreateDto dto)
         {
-            Course course = CourseMapping.ToEntity(dto);
+            Course course = _mapper.Map<Course>(dto);
 
             _context.Courses.Add(course);
             _context.SaveChanges();
 
-            return CourseMapping.ToGetDto(course);
+            return _mapper.Map<CourseGetDto>(course);
         }
 
         public bool Delete(int id)
@@ -49,6 +51,7 @@ namespace Task.Services
         {
             Course? course = _context.Courses
                 .Include(c => c.Groups)
+                    .ThenInclude(g => g.Teacher)
                 .FirstOrDefault(c => c.Id == id);
 
             if (course == null)
@@ -56,27 +59,30 @@ namespace Task.Services
                 return null;
             }
 
-            return CourseMapping.ToGetDto(course);
+            return _mapper.Map<CourseGetDto>(course);
         }
 
         public List<CourseGetDto> GetAll()
         {
             List<Course> courses = _context.Courses
                 .Include(c => c.Groups)
+                    .ThenInclude(g => g.Teacher)
                 .ToList();
 
-            return courses.Select(c => CourseMapping.ToGetDto(c)).ToList();
+            return _mapper.Map<List<CourseGetDto>>(courses);
         }
 
         public List<CourseGetDto> Search(string text)
         {
             List<Course> courses = _context.Courses
                 .Include(c => c.Groups)
+                    .ThenInclude(g => g.Teacher)
                 .Where(c => c.Name.Contains(text))
                 .ToList();
 
-            return courses.Select(c => CourseMapping.ToGetDto(c)).ToList();
+            return _mapper.Map<List<CourseGetDto>>(courses);
         }
+
         public CourseGetDto? Update(int id, CourseUpdateDto dto)
         {
             Course? course = _context.Courses.Find(id);
@@ -85,7 +91,7 @@ namespace Task.Services
                 return null;
             }
 
-            CourseMapping.UpdateEntity(course, dto);
+            _mapper.Map(dto, course);
             _context.SaveChanges();
 
             return GetById(id);

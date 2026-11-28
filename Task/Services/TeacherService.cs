@@ -1,7 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using AutoMapper;
+using Microsoft.EntityFrameworkCore;
 using Task.Data;
-using Task.DTOs;
-using Task.Mappings;
+using Task.DTOs.TeacherDTOs;
 using Task.Models;
 using Task.Services.Interfaces;
 
@@ -10,20 +10,22 @@ namespace Task.Services
     public class TeacherService : ITeacherService
     {
         private readonly AppDbContext _context;
+        private readonly IMapper _mapper;
 
-        public TeacherService(AppDbContext context)
+        public TeacherService(AppDbContext context, IMapper mapper)
         {
             _context = context;
+            _mapper = mapper;
         }
 
         public TeacherGetDto Create(TeacherCreateDto dto)
         {
-            Teacher teacher = TeacherMapping.ToEntity(dto);
+            Teacher teacher = _mapper.Map<Teacher>(dto);
 
             _context.Teachers.Add(teacher);
             _context.SaveChanges();
 
-            return TeacherMapping.ToGetDto(teacher);
+            return _mapper.Map<TeacherGetDto>(teacher);
         }
 
         public bool Delete(int id)
@@ -56,7 +58,7 @@ namespace Task.Services
                 return null;
             }
 
-            return TeacherMapping.ToGetDto(teacher);
+            return _mapper.Map<TeacherGetDto>(teacher);
         }
 
         public List<TeacherGetDto> GetAll()
@@ -65,7 +67,7 @@ namespace Task.Services
                 .Include(t => t.Groups)
                 .ToList();
 
-            return teachers.Select(t => TeacherMapping.ToGetDto(t)).ToList();
+            return _mapper.Map<List<TeacherGetDto>>(teachers);
         }
 
         public List<TeacherGetDto> Search(string text)
@@ -75,8 +77,9 @@ namespace Task.Services
                 .Where(t => t.FullName.Contains(text) || t.Email.Contains(text))
                 .ToList();
 
-            return teachers.Select(t => TeacherMapping.ToGetDto(t)).ToList();
+            return _mapper.Map<List<TeacherGetDto>>(teachers);
         }
+
         public TeacherGetDto? Update(int id, TeacherUpdateDto dto)
         {
             Teacher? teacher = _context.Teachers.Find(id);
@@ -85,7 +88,7 @@ namespace Task.Services
                 return null;
             }
 
-            TeacherMapping.UpdateEntity(teacher, dto);
+            _mapper.Map(dto, teacher);
             _context.SaveChanges();
 
             return GetById(id);

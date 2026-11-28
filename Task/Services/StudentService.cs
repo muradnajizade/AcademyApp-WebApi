@@ -1,7 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using AutoMapper;
+using Microsoft.EntityFrameworkCore;
 using Task.Data;
-using Task.DTOs;
-using Task.Mappings;
+using Task.DTOs.StudentDTOs;
 using Task.Models;
 using Task.Services.Interfaces;
 
@@ -10,10 +10,12 @@ namespace Task.Services
     public class StudentService : IStudentService
     {
         private readonly AppDbContext _context;
+        private readonly IMapper _mapper;
 
-        public StudentService(AppDbContext context)
+        public StudentService(AppDbContext context, IMapper mapper)
         {
             _context = context;
+            _mapper = mapper;
         }
 
         public StudentGetDto? Create(StudentCreateDto dto)
@@ -24,7 +26,7 @@ namespace Task.Services
                 return null;
             }
 
-            Student student = StudentMapping.ToEntity(dto);
+            Student student = _mapper.Map<Student>(dto);
 
             _context.Students.Add(student);
             _context.SaveChanges();
@@ -56,7 +58,7 @@ namespace Task.Services
                 return null;
             }
 
-            return StudentMapping.ToGetDto(student);
+            return _mapper.Map<StudentGetDto>(student);
         }
 
         public List<StudentGetDto> GetAll()
@@ -65,7 +67,7 @@ namespace Task.Services
                 .Include(s => s.Group)
                 .ToList();
 
-            return students.Select(s => StudentMapping.ToGetDto(s)).ToList();
+            return _mapper.Map<List<StudentGetDto>>(students);
         }
 
         public List<StudentGetDto> Search(string text)
@@ -75,8 +77,9 @@ namespace Task.Services
                 .Where(s => s.FullName.Contains(text) || s.Email.Contains(text))
                 .ToList();
 
-            return students.Select(s => StudentMapping.ToGetDto(s)).ToList();
+            return _mapper.Map<List<StudentGetDto>>(students);
         }
+
         public StudentGetDto? Update(int id, StudentUpdateDto dto)
         {
             Student? student = _context.Students.Find(id);
@@ -91,7 +94,7 @@ namespace Task.Services
                 return null;
             }
 
-            StudentMapping.UpdateEntity(student, dto);
+            _mapper.Map(dto, student);
             _context.SaveChanges();
 
             return GetById(id);
@@ -116,7 +119,7 @@ namespace Task.Services
                     .ToList();
             }
 
-            return students.Select(s => StudentMapping.ToGetDto(s)).ToList();
+            return _mapper.Map<List<StudentGetDto>>(students);
         }
     }
 }

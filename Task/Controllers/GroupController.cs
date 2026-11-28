@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Task.DTOs;
+using Task.DTOs.GroupDTOs;
 using Task.Services.Interfaces;
 
 namespace Task.Controllers

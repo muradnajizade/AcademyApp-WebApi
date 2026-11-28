@@ -1,4 +1,4 @@
-﻿using Task.DTOs;
+﻿using Task.DTOs.GroupDTOs;
 
 namespace Task.Services.Interfaces
 {
