@@ -1,0 +1,13 @@
+﻿using Task.DTOs;
+
+namespace Task.Services.Interfaces
+{
+    public interface ICourseService
+    {
+        CourseGetDto Create(CourseCreateDto dto);
+        bool Delete(int id);
+        CourseGetDto? GetById(int id);
+        List<CourseGetDto> GetAll();
+        List<CourseGetDto> Search(string text);
+    }
+}

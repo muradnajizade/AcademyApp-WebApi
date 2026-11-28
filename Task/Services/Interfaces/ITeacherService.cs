@@ -1,0 +1,13 @@
+﻿using Task.DTOs;
+
+namespace Task.Services.Interfaces
+{
+    public interface ITeacherService
+    {
+        TeacherGetDto Create(TeacherCreateDto dto);
+        bool Delete(int id);
+        TeacherGetDto? GetById(int id);
+        List<TeacherGetDto> GetAll();
+        List<TeacherGetDto> Search(string text);
+    }
+}
