@@ -77,5 +77,46 @@ namespace Task.Services
 
             return students.Select(s => StudentMapping.ToGetDto(s)).ToList();
         }
+        public StudentGetDto? Update(int id, StudentUpdateDto dto)
+        {
+            Student? student = _context.Students.Find(id);
+            if (student == null)
+            {
+                return null;
+            }
+
+            bool groupExists = _context.Groups.Any(g => g.Id == dto.GroupId);
+            if (!groupExists)
+            {
+                return null;
+            }
+
+            StudentMapping.UpdateEntity(student, dto);
+            _context.SaveChanges();
+
+            return GetById(id);
+        }
+
+        public List<StudentGetDto> SortByAge(bool descending)
+        {
+            List<Student> students;
+
+            if (descending)
+            {
+                students = _context.Students
+                    .Include(s => s.Group)
+                    .OrderByDescending(s => s.Age)
+                    .ToList();
+            }
+            else
+            {
+                students = _context.Students
+                    .Include(s => s.Group)
+                    .OrderBy(s => s.Age)
+                    .ToList();
+            }
+
+            return students.Select(s => StudentMapping.ToGetDto(s)).ToList();
+        }
     }
 }

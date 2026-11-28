@@ -27,5 +27,12 @@ namespace Task.Mappings
                 GroupName = student.Group.Name
             };
         }
+        public static void UpdateEntity(Student student, StudentUpdateDto dto)
+        {
+            student.FullName = dto.FullName;
+            student.Email = dto.Email;
+            student.Age = dto.Age;
+            student.GroupId = dto.GroupId;
+        }
     }
 }

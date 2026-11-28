@@ -62,5 +62,16 @@ namespace Task.Controllers
 
             return NoContent();
         }
+        [HttpPut("{id:int}")]
+        public IActionResult Update(int id, GroupUpdateDto dto)
+        {
+            GroupGetDto? group = _groupService.Update(id, dto);
+            if (group == null)
+            {
+                return BadRequest("Qrup tapılmadı və ya belə kurs/müəllim yoxdur");
+            }
+
+            return Ok(group);
+        }
     }
 }

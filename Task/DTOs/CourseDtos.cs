@@ -13,4 +13,10 @@ namespace Task.DTOs
         public decimal Price { get; set; }
         public int GroupCount { get; set; }
     }
+
+    public class CourseUpdateDto
+    {
+        public string Name { get; set; } = "";
+        public decimal Price { get; set; }
+    }
 }

@@ -28,5 +28,12 @@ namespace Task.Mappings
                 StudentCount = group.Students.Count
             };
         }
+        public static void UpdateEntity(Group group, GroupUpdateDto dto)
+        {
+            group.Name = dto.Name;
+            group.StartDate = dto.StartDate;
+            group.CourseId = dto.CourseId;
+            group.TeacherId = dto.TeacherId;
+        }
     }
 }

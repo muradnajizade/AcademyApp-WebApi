@@ -24,5 +24,10 @@ namespace Task.Mappings
                 GroupCount = course.Groups.Count
             };
         }
+        public static void UpdateEntity(Course course, CourseUpdateDto dto)
+        {
+            course.Name = dto.Name;
+            course.Price = dto.Price;
+        }
     }
 }

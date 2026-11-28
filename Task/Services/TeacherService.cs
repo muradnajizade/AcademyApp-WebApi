@@ -77,5 +77,18 @@ namespace Task.Services
 
             return teachers.Select(t => TeacherMapping.ToGetDto(t)).ToList();
         }
+        public TeacherGetDto? Update(int id, TeacherUpdateDto dto)
+        {
+            Teacher? teacher = _context.Teachers.Find(id);
+            if (teacher == null)
+            {
+                return null;
+            }
+
+            TeacherMapping.UpdateEntity(teacher, dto);
+            _context.SaveChanges();
+
+            return GetById(id);
+        }
     }
 }

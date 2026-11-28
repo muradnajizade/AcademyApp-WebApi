@@ -9,5 +9,7 @@ namespace Task.Services.Interfaces
         StudentGetDto? GetById(int id);
         List<StudentGetDto> GetAll();
         List<StudentGetDto> Search(string text);
+        StudentGetDto? Update(int id, StudentUpdateDto dto);
+        List<StudentGetDto> SortByAge(bool descending);
     }
 }

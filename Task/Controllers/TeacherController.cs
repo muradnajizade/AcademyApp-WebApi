@@ -56,5 +56,16 @@ namespace Task.Controllers
 
             return NoContent();
         }
+        [HttpPut("{id:int}")]
+        public IActionResult Update(int id, TeacherUpdateDto dto)
+        {
+            TeacherGetDto? teacher = _teacherService.Update(id, dto);
+            if (teacher == null)
+            {
+                return NotFound("Müəllim tapılmadı");
+            }
+
+            return Ok(teacher);
+        }
     }
 }

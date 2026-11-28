@@ -26,5 +26,11 @@ namespace Task.Mappings
                 GroupCount = teacher.Groups.Count
             };
         }
+        public static void UpdateEntity(Teacher teacher, TeacherUpdateDto dto)
+        {
+            teacher.FullName = dto.FullName;
+            teacher.Email = dto.Email;
+            teacher.Salary = dto.Salary;
+        }
     }
 }

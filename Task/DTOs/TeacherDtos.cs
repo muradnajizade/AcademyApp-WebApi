@@ -15,4 +15,11 @@ namespace Task.DTOs
         public decimal Salary { get; set; }
         public int GroupCount { get; set; }
     }
+
+    public class TeacherUpdateDto
+    {
+        public string FullName { get; set; } = "";
+        public string Email { get; set; } = "";
+        public decimal Salary { get; set; }
+    }
 }

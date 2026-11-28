@@ -56,5 +56,16 @@ namespace Task.Controllers
 
             return NoContent();
         }
+        [HttpPut("{id:int}")]
+        public IActionResult Update(int id, CourseUpdateDto dto)
+        {
+            CourseGetDto? course = _courseService.Update(id, dto);
+            if (course == null)
+            {
+                return NotFound("Kurs tapılmadı");
+            }
+
+            return Ok(course);
+        }
     }
 }

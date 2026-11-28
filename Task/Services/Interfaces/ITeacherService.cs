@@ -9,5 +9,6 @@ namespace Task.Services.Interfaces
         TeacherGetDto? GetById(int id);
         List<TeacherGetDto> GetAll();
         List<TeacherGetDto> Search(string text);
+        TeacherGetDto? Update(int id, TeacherUpdateDto dto);
     }
 }

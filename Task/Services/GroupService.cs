@@ -91,5 +91,26 @@ namespace Task.Services
 
             return groups.Select(g => GroupMapping.ToGetDto(g)).ToList();
         }
+        public GroupGetDto? Update(int id, GroupUpdateDto dto)
+        {
+            Group? group = _context.Groups.Find(id);
+            if (group == null)
+            {
+                return null;
+            }
+
+            bool courseExists = _context.Courses.Any(c => c.Id == dto.CourseId);
+            bool teacherExists = _context.Teachers.Any(t => t.Id == dto.TeacherId);
+
+            if (!courseExists || !teacherExists)
+            {
+                return null;
+            }
+
+            GroupMapping.UpdateEntity(group, dto);
+            _context.SaveChanges();
+
+            return GetById(id);
+        }
     }
 }

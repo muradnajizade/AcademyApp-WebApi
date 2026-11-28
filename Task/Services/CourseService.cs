@@ -77,5 +77,18 @@ namespace Task.Services
 
             return courses.Select(c => CourseMapping.ToGetDto(c)).ToList();
         }
+        public CourseGetDto? Update(int id, CourseUpdateDto dto)
+        {
+            Course? course = _context.Courses.Find(id);
+            if (course == null)
+            {
+                return null;
+            }
+
+            CourseMapping.UpdateEntity(course, dto);
+            _context.SaveChanges();
+
+            return GetById(id);
+        }
     }
 }

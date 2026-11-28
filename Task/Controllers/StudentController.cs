@@ -62,5 +62,22 @@ namespace Task.Controllers
 
             return NoContent();
         }
+        [HttpGet("sort-by-age")]
+        public IActionResult SortByAge(bool descending)
+        {
+            return Ok(_studentService.SortByAge(descending));
+        }
+
+        [HttpPut("{id:int}")]
+        public IActionResult Update(int id, StudentUpdateDto dto)
+        {
+            StudentGetDto? student = _studentService.Update(id, dto);
+            if (student == null)
+            {
+                return BadRequest("Student tapılmadı və ya belə qrup yoxdur");
+            }
+
+            return Ok(student);
+        }
     }
 }
